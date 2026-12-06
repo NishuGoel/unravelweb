@@ -1,6 +1,7 @@
 title: Nishu Goel
 description: Product Engineer @epilot, Web Google Developer Expert, Microsoft MVP
 url: https://unravelweb.dev
+timezone: Europe/Berlin
 theme: minima
 plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap, jekyll-redirect-from]
 minima:
