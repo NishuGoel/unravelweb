@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishu's 2026 Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: warm, cheeky, honest; a year told back to you in second person.
+   IDEA: a stack of Rothko colour-field canvases you swipe through like stories.
+   PICTURE: each card is a painting — soft blurred colour blocks behind one huge figure.
+   COLOUR and TYPE: per-card saturated fields (ochre, plum, teal, oxblood, sage); Unbounded display, Inter body.
+   LAYOUT: one 9:16 phone frame centred; full-bleed on phones; progress bars on top, tap or arrows to advance. */
+:root{color-scheme:light dark;--bg:light-dark(#e9e4dc,#121014);--ink:light-dark(#1a1714,#f1ece4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:relative;width:min(100vw,calc(100dvh*9/16));height:min(100dvh,calc(100vw*16/9));border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px #0009;background:#111}
+@media(max-width:600px){.stage{width:100vw;height:100dvh;border-radius:0}}
+.deck{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden;background:var(--g);color:var(--t,#fff8ef);display:flex;flex-direction:column;justify-content:flex-end;padding:72px 26px 34px}
+.f{position:absolute;border-radius:10px;filter:blur(10px);opacity:.92;transform:translateY(30px) scale(.96);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity 1.1s}
+.on .f{transform:none;opacity:.9}
+.f1{inset:7% 8% 52% 8%;background:var(--a)}
+.f2{inset:52% 8% 8% 8%;background:var(--b);transition-delay:.15s}
+.body{position:relative;z-index:1;transform:translateY(18px);opacity:0;transition:transform .8s .25s,opacity .8s .25s}
+.on .body{transform:none;opacity:1}
+.k{font:600 14px/1.3 Inter,sans-serif;opacity:.85;margin:0 0 10px}
+.h{font:800 clamp(30px,8.6vw,40px)/1.05 Unbounded,sans-serif;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+.big{font:800 clamp(70px,24vw,118px)/.9 Unbounded,sans-serif;margin:0 0 10px;letter-spacing:-.03em}
+.p{font-size:16.5px;margin:0;max-width:34ch;text-wrap:pretty}
+.p+.p{margin-top:8px}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;opacity:.7;z-index:2;pointer-events:none}
+</style>
+<div class="stage" id="stage">
+<style>
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5;pointer-events:none}
+.bars i{flex:1;height:3px;border-radius:2px;background:#fff5;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.bars i.done b{width:100%}
+.who{position:absolute;top:24px;left:14px;z-index:5;font:600 13px Inter;color:#fff;opacity:.9;pointer-events:none}
+.nav{position:absolute;z-index:6;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#0004;color:#fff;font:600 20px Inter;cursor:pointer;backdrop-filter:blur(6px)}
+.nav:focus-visible{outline:2px solid #fff}
+#prev{left:8px}#next{right:8px}
+@media(max-width:600px){.nav{display:none}}
+</style>
+<div class="bars" id="bars"></div>
+<div class="who">Nishu · 2026 Wrapped</div>
+<button class="nav" id="prev" aria-label="Previous card">‹</button>
+<button class="nav" id="next" aria-label="Next card">›</button>
+<div class="deck" id="deck"></div>
+</div>
+
+<style>
+/* per-card extras */
+.quote{font:800 clamp(24px,7vw,32px)/1.12 Unbounded,sans-serif;margin:0 0 16px;text-wrap:balance}
+.quote span{display:block;font:400 15px Inter;opacity:.8;margin-top:6px}
+.canvas{position:absolute;inset:12% 14% 40% 14%;background:#3a0f14;border:10px solid #e8dccb;box-shadow:0 20px 40px -10px #0009;overflow:hidden;z-index:1}
+.canvas i{position:absolute;left:9%;right:9%;filter:blur(5px);border-radius:4px}
+.canvas i:nth-child(1){top:8%;height:44%;background:#e0622a}
+.canvas i:nth-child(2){top:58%;height:34%;background:#b8232d}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tags li{background:#fff2;border:1px solid #fff5;border-radius:999px;padding:6px 12px;font-size:14px}
+.tags b{font-family:Unbounded;margin-right:4px}
+.shelf{list-style:none;margin:0;padding:0}
+.shelf li{border-bottom:3px solid #fff6;padding:10px 0 8px;font-size:15px}
+.shelf b{display:block;font:800 17px/1.2 Unbounded}
+.coin{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 10px;align-items:center;margin:0 0 14px;font-size:14.5px}
+.coin .s{background:#fff2;border-radius:10px;padding:8px 10px}
+.coin .e{background:#0003;border-radius:10px;padding:8px 10px}
+.coin .x{opacity:.8}
+.lvl{margin:0 0 12px}
+.lvl div{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:5px}
+.lvl s{display:block;height:10px;border-radius:6px;background:#fff3;overflow:hidden;text-decoration:none}
+.lvl s i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width 1.4s .5s cubic-bezier(.2,.7,.2,1)}
+.on .lvl s i{width:var(--w)}
+.goals{list-style:none;margin:0 0 12px;padding:0;counter-reset:g}
+.goals li{font:800 clamp(21px,6vw,26px)/1.15 Unbounded,sans-serif;padding:8px 0;border-top:1px solid #fff5}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.nums div{background:#fff1;border-radius:12px;padding:10px}
+.nums b{display:block;font:800 30px/1 Unbounded}
+.nums span{font-size:13.5px;opacity:.9}
+.fig{position:relative;height:140px;margin:0 0 4px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sl{display:grid;gap:0;margin:0 0 6px}
+.sl label{display:grid;grid-template-columns:10.5em 1fr;align-items:center;gap:8px;font-size:13px}
+.sl input{width:100%;accent-color:#fff;height:24px}
+.small{font-size:13px;opacity:.8;margin:6px 0 0}
+</style>
+
+<script>
+{
+const C=[
+{g:'#d9622b',a:'#f2a541',b:'#a8321c',k:'Your year, wrapped',h:'2026: the year Nishu built in every direction',p:['Work, family, canvas, language, money. You laid bricks on every side of your life.','Tap to see how it went.']},
+{g:'#5a1f3d',a:'#c2477a',b:'#2b0d1e',k:'May 2026',big:'<span data-n="30">0</span>',p:['A new decade unlocked. You turned 30 this year.']},
+{g:'#123b4a',a:'#2a7f8f',b:'#0b2530',k:'Work: the Blueprints era',big:'<span data-n="6">0</span>',p:['Workstreams on one Miro board: stability, scale, migration, docs, pricing, observability.','Hardest catch: a duplicate-journeys bug, an exit criterion, traced down to a journey-api / design-client dependency.']},
+{g:'#0d3b66',a:'#3d7fb8',b:'#06213a',k:'Also on the work tab',x:'<ul class="shelf"><li><b>27 things to grab</b>Turned the beta-exit kickoff into 8 frames and 27 concrete activities people could put their name on</li><li><b>Customer to Prod</b>Saw a customer through their blocking issues (webhook auth, duplicated file versions from repeated syncs) and on to Production, in German</li><li><b>Root cause, then guardrails</b>Duplicate journeys came from a design-client update in a journey-api deploy. Lesson: pin dependencies and add an idempotency guard</li><li><b>Partner-ready Blueprints</b>Worked through how far customers may adapt a Blueprint for a big partner integration</li><li><b>Pitching the team</b>Helped sell Manifest to a senior backend candidate</li></ul>',p:['Biggest lesson: you learned what kind of work you actually love doing.']},
+{g:'#1d1d1f',a:'#3d3a36',b:'#5b2a21',k:'Engineering culture',x:'<p class="quote">“Boring is a feature.”</p><p class="quote">“You own what you merge.”<span>Principles you wrote for the team, now mantras.</span></p>'},
+{g:'#6b4f9e',a:'#b59cf0',b:'#3c2766',k:'The plot twist',h:'Team Lead → back to building',p:['In December you stepped down as Team Lead of Team Manifest to move toward individual contribution.','Still on the team, still all in on Blueprints.']},
+{g:'#0f5c4c',a:'#d8b25c',b:'#0a3a30',k:'Side quests',big:'<span data-n="2">0</span> sites',p:['You built The Interior Aura website for Saksham\'s luxury surfaces business in Gurugram: React, Vite, a DE/EN toggle, plus a Google Ads plan for India.','And your own home on the web: unravelweb.dev, rebuilt from scratch.']},
+{g:'#1b1b1b',a:'#d6262f',b:'#e3b21a',k:'Deutsch level-up · telc B1',big:'<span style="font-size:.66em" data-n="270.5" data-d="1">0</span>',h:'/300. Sehr gut.',x:'<div class="nums"><div><b>75/75</b><span>Hörverstehen</span></div><div><b>45/45</b><span>Schriftlicher Ausdruck</span></div></div>',p:['All those Perfekt drills and Genitiv lists paid off on 24 September, with full marks in listening and writing.','Bonus level: German bureaucracy. Tenancy law, insurance and holiday rules no longer scare you.']},
+{g:'#2a1a14',a:'#2a1a14',b:'#2a1a14',art:1,k:'Creative self',h:'70 × 70 cm of colour',p:['You finished and hung a Rothko-inspired colour-field painting, started an iris painting, and styled your Altbau.']},
+{g:'#7a8f6a',a:'#c9d6a8',b:'#4e6247',k:'Body and hobbies',h:'Barre. Pilates. Bread. Basil.',p:['Moving, baking and growing herbs, plus a look at riding lessons.']},
+{g:'#c8553d',a:'#e9a178',b:'#8a2f1f',k:'Tennis, everywhere',big:'<span data-n="6">0</span>',h:'countries, one racket',x:'<ul class="tags"><li>Cologne, many times</li><li>India</li><li>New York</li><li>Mallorca</li><li>Greece</li><li>Bad Ischl</li><li>Wörthersee</li></ul>',p:['Home courts in Cologne, regular lessons in India, then courts wherever the year took you, including outdoor clay in the Austrian lakes.']},
+{g:'#0077b6',a:'#48cae4',b:'#023e8a',k:'New this year: water sports',big:'Year 1',x:'<ul class="shelf"><li><b>Waterskiing</b>First time on skis, on water.</li><li><b>The big jump</b>Off a boat, into the middle of the Wörthersee</li></ul>',p:['Your first year of water sports, and you went straight for the deep end.']},
+{g:'#1f6fa8',a:'#7fc4e8',b:'#e9c46a',k:'On the move',h:'CGN → PMI',p:['Mallorca in late June, boat included. Then a July holiday you summed up as blue sea, Italian food, new clothes, sport, books: happy happy.',]},
+{g:'#7a1f2b',a:'#d4a373',b:'#3d0f15',k:'Most-visited city',big:'<span style="font-size:.8em">Wien</span>',p:['Your most-travelled city of 2026. Schengen 90/180 maths came along every time.']},
+{g:'#3e6b48',a:'#9cc5a1',b:'#1f3d2a',k:'The Austria road trip',h:'Lakes, peaks and vineyards',p:['Late summer, Austria by car: the Schafbergbahn, Hallstatt and Gosausee in the Salzkammergut, dinner at the Weisser Hirsch in St. Wolfgang, a night in Salzburg.','Then south to the Südsteiermark vineyards and the Wörthersee.']},
+{g:'#16324f',a:'#f4a259',b:'#bc4b51',k:'Bloopers reel',h:'Not everything went to plan',x:'<ul class="shelf"><li><b>The football fiasco</b>Delhi or Gurgaon? The great stadium mix-up.</li><li><b>Super weird dreams</b>Your nights had plotlines no streaming service would greenlight.</li></ul>',p:['Some of the best stories of the year are the ones that went sideways.']},
+{g:'#4a0e12',a:'#8c1c24',b:'#1c0507',k:'Boss level: the passport saga',big:'<span data-n="1">0</span>',p:['Cancelled flight. The re-issue started in October, then the old passport was cancelled and police verification stalled and moved to Gurugram.','Boss defeated: the passport finally arrived, and you landed back in Germany on 2 December.']},
+{g:'#2c4a3a',a:'#88b39a',b:'#1a2e24',k:'Investing in future Nishu',big:'<span data-n="2">0</span>',p:['Savings plans on autopilot. Plus two ideas in the oven: a book with a money twist (more soon) and freelance consulting.']},
+{g:'#e07a5f',a:'#f4c095',b:'#b5523b',k:'Family',h:'Little sister, big vocabulary',p:['You\'re helping your little sister grow her English, one playful word game at a time.']},
+{g:'#20242e',a:'#3b4a6b',b:'#6b3b5a',k:'Your emotional arc',arc:1},
+{g:'#b8860b',a:'#f0c75e',b:'#7a5606',k:'2026 in numbers',x:'<div class="nums"><div><b data-n="30">0</b><span>years old</span></div><div><b data-n="6">0</b><span>GA workstreams</span></div><div><b data-n="2">0</b><span>team mantras</span></div><div><b data-n="70">0</b><span>cm a side, one canvas</span></div><div><b data-n="1">0</b><span>family website, two languages</span></div><div><b data-n="270.5" data-d="1">0</b><span>points on telc B1, sehr gut</span></div></div>'},
+{g:'#3d1f5c',a:'#e07a5f',b:'#2a9d8f',k:'Your 2026 personality',h:'The Multi-Directional Builder',x:'<ul class="tags"><li><b>B</b>Builder: Blueprints to a family website</li><li><b>O</b>Owner: you own what you merge</li><li><b>A</b>Aesthete: colour fields and Altbau</li><li><b>E</b>Explorer: a book, a side business, a new language</li></ul>',p:['A playful read of your year, not a diagnosis.']},
+{g:'#8a5a00',a:'#e9b949',b:'#4a3000',k:'Your superpowers',x:'<ul class="shelf"><li><b>Systems thinking</b>Six workstreams on one board</li><li><b>Ownership</b>Bug traced to its root</li><li><b>Self-awareness</b>Chose craft over title</li><li><b>Range</b>Code, canvas, Deutsch, family</li></ul>'},
+{g:'#243b55',a:'#4a6a8f',b:'#141e30',k:'Your growth edges',h:'Two sides of the same coin',x:'<div class="coin"><span class="s">Ownership</span><span class="x">↔</span><span class="e">Carrying it alone</span><span class="s">Curiosity</span><span class="x">↔</span><span class="e">Planning over starting</span><span class="s">Ambition</span><span class="x">↔</span><span class="e">Not doing enough (yet)</span></div>'},
+{g:'#4b5d67',a:'#7b939e',b:'#2e3b42',k:'What could have been better',h:'Lessons, not failures',x:'<ul class="shelf"><li><b>Finish what I start</b>Fewer open loops, more shipped things</li><li><b>Less carelessness</b>Slow down, double-check, then send</li></ul>'},
+{g:'#2e4d47',a:'#5e8c7f',b:'#1b302c',k:'Working on in 2027',x:'<div class="lvl"><div><span>IC craft</span><span>levelling up</span></div><s><i style="--w:62%"></i></s></div><div class="lvl"><div><span>German beyond B1</span><span>B2 next</span></div><s><i style="--w:45%"></i></s></div><div class="lvl"><div><span>Finishing what I start</span><span>in progress</span></div><s><i style="--w:35%"></i></s></div>',p:['Bars show direction, not measurements.']},
+{g:'#c1121f',a:'#ff6b35',b:'#780000',k:'Big goals, said out loud',x:'<ul class="goals"><li>Write the book (title under wraps)</li><li>Finish what\'s on the ambition cards</li></ul>'},
+{g:'#d9622b',a:'#f2a541',b:'#5a1f3d',k:'That\'s a wrap',h:'You built in every direction. Now finish what matters.',p:['See you in 2027, Nishu.']}
+];
+
+const arcPts=[['May','Turned 30'],['Jun','Mallorca'],['Jul','Italian sea'],['Sep','B1: sehr gut'],['Nov','Passport saga'],['Dec','Home, back to IC']];
+let arcVals=[7,8,9,9,2,7];
+const AK='nishu-arc-v2';
+
+
+const deck=document.getElementById('deck'),bars=document.getElementById('bars');
+deck.innerHTML=C.map((c,i)=>{
+  const ps=(c.p||[]).map(t=>`<p class="p">${t}</p>`).join('');
+  let inner='';
+  if(c.arc){
+    inner=`<p class="h" style="font-size:26px">How did it feel?</p><div class="fig"><svg id="arc" aria-label="Emotional arc chart"></svg></div>
+    <p class="small">Highs, lows, and a December that ends on the way up.</p>`;
+  }else{
+    inner=(c.big?`<p class="big">${c.big}</p>`:'')+(c.h?`<h2 class="h">${c.h}</h2>`:'')+(c.x||'')+ps;
+  }
+  return `<section class="card" style="--g:${c.g};--a:${c.a};--b:${c.b}" aria-label="Card ${i+1} of ${C.length}">
+  ${c.art?'<div class="canvas"><i></i><i></i></div>':'<div class="f f1"></div><div class="f f2"></div>'}
+  <div class="body"><p class="k">${c.k}</p>${inner}</div>
+  ${i===0?'<div class="hint">Tap, swipe or use the arrow keys</div>':''}</section>`;
+}).join('');
+bars.innerHTML=C.map(()=>'<i><b></b></i>').join('');
+const cards=[...deck.children],barEls=[...bars.children];
+let cur=-1;
+
+function countUp(card){
+  card.querySelectorAll('[data-n]').forEach(el=>{
+    const n=+el.dataset.n,dp=+(el.dataset.d||0),t0=performance.now(),d=900;
+    const fmt=v=>v.toFixed(dp).replace('.',',');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(n);return}
+    const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=fmt(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+function setCur(i){
+  if(i===cur)return;cur=i;
+  cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+  barEls.forEach((b,j)=>b.classList.toggle('done',j<=i));
+  countUp(cards[i]);
+  if(C[i].arc)drawArc();
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setCur(cards.indexOf(e.target))})},{root:deck,threshold:[.6]});
+cards.forEach(c=>io.observe(c));
+function go(i){i=Math.max(0,Math.min(C.length-1,i));cards[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+deck.addEventListener('click',e=>{
+  if(e.target.closest('input,label,button,a'))return;
+  const r=deck.getBoundingClientRect();
+  go(e.clientX-r.left<r.width*.3?cur-1:cur+1);
+});
+
+const arc=document.getElementById('arc');
+function drawArc(){
+  const W=arc.clientWidth,H=arc.clientHeight;if(!W)return;
+  const pad=18,n=arcVals.length;
+  const pts=arcVals.map((v,j)=>[pad+j*(W-2*pad)/(n-1),pad+(10-v)/9*(H-2*pad-22)]);
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let j=1;j<n;j++){const [x0,y0]=pts[j-1],[x1,y1]=pts[j],mx=(x0+x1)/2;d+=` C${mx},${y0} ${mx},${y1} ${x1},${y1}`}
+  const base=H-22;
+  arc.innerHTML=`<path d="${d} L${pts[n-1][0]},${base} L${pts[0][0]},${base}Z" fill="#ffffff22"/>
+  <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  ${pts.map((p,j)=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff"/><text x="${p[0]}" y="${H-4}" text-anchor="middle" fill="#fffc" font-size="12" font-family="Inter">${arcPts[j][0]}</text>`).join('')}`;
+}
+const aro=new ResizeObserver(drawArc);aro.observe(arc);
+setCur(0);
+}
+</script>
+</body>
+</html>
