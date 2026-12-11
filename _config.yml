@@ -13,5 +13,5 @@ header_pages: [oss.md, speaking.md, work.md]
 show_excerpts: true
 exclude: [README.md, Gemfile, Gemfile.lock]
 # PostHog web analytics: paste the project token (phc_...) to switch it on; empty = off
-posthog_key:
+posthog_key: phc_vG46NUTW4vVJe826iYvbZeuHSXaMFXe4ctLXFjQPMZXu
 posthog_host: https://eu.i.posthog.com
